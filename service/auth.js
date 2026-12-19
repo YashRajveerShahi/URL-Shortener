@@ -1,5 +1,5 @@
 const jwt = require("jsonwebtoken");
-const secrete = "yash@1234";
+const secret = process.env.JWT_SECRET; // REQUIRED: hardcoded secret is public on GitHub
 function setUser(user){
 return jwt.sign({
     _id: user._id,

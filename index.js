@@ -1,3 +1,4 @@
+require("dotenv").config(); 
 const express = require("express");
 const { connectToMongoDB } = require("./connect");
 const path = require("path");
@@ -8,8 +9,10 @@ const URL = require("./models/url");
 const staticRoute = require("./routes/staticRouter");
 const userRoute = require("./routes/user");
 const app = express();
-const PORT = 8001;
-connectToMongoDB("mongodb://localhost:27017/short-url").then(console.log("mongodb connected"));
+const PORT = process.env.PORT || 8001;
+connectToMongoDB(process.env.MONGO_URL)
+    .then(() => console.log("mongodb connected"))
+    .catch((err) => console.error("mongodb connection error:", err));
 app.set("view engine", "ejs");
 app.set("views", path.resolve("./views"));
 app.use(express.json());
@@ -47,5 +50,5 @@ app.get("/:shortId", async (req, res) => {
     res.redirect(entry.redirectURL);
 });
 app.listen(PORT, () => {
-    console.log(`server stated at ${PORT}`);
+   console.log(`server started at ${PORT}`); 
 });
